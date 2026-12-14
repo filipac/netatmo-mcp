@@ -1,0 +1,11 @@
+services:
+  netatmo-mcp:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3200}:8000"   # only reachable through the reverse proxy on the same host
+    volumes:
+      - data:/data
+volumes:
+  data:
